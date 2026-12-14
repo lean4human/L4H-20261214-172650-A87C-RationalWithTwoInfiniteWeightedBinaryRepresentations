@@ -18,7 +18,7 @@ private theorem e261HasSumAll : HasSum e261Weight 2 := by
   have hvalue : (1 / 2 : ℝ) / (1 - 1 / 2) ^ 2 = 2 := by norm_num
   rw [hvalue] at hgeo
   have hreal : HasSum (fun n : ℕ => (n : ℝ) / (2 : ℝ) ^ n) (2 : ℝ) := by
-    simpa only [one_div, inv_pow, div_eq_mul_inv] using hgeo
+    simpa only [one_div, one_mul, inv_pow, div_eq_mul_inv] using hgeo
   refine (Topology.IsInducing.hasSum_iff
     (g := (Rat.castHom ℝ).toAddMonoidHom) Rat.isEmbedding_coe_real.isInducing e261Weight 2).mp ?_
   change HasSum (fun n => (e261Weight n : ℝ)) ((2 : ℚ) : ℝ)
