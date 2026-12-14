@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "自然数 0 只作下标。序列值不得为 0。有理数域一般不完备，因此界 2 只先给实收敛，再用指定的有理极限作桥接。",
+      "clause": "two-distinct-summable-supports",
+      "conclusion": "Cardinal.two_le_iff 将基数下界还原为两个不等的子类型元素。证明不可区分性保证差别来自值函数。",
+      "definitions": "函数 a 的严格单调性给出无限、正项指数的唯一升序枚举。权重 a(k)/2^{a(k)} 在有理数域中构造，再取可求和级数的和。",
+      "dependencies": "Mathlib 提供有理数到实数的拓扑嵌入和 Cardinal.two_le_iff。固定 Lean 证明文本以 hasSum_rat_of_real 和两个具体 HasSum 给出见证。",
+      "hypotheses": "只计入所有指数为正且严格递增的数列。可求和性与求和等式共同要求级数收敛至所比较的有理数 x。",
+      "nonvacuity": "删项 4 的权重等于删项 5 与 6 的总权重 1/4。两个无限补集升序枚举都收敛至 7/4，并可在第四项区分。",
+      "quantifiers": "存在一个有理数 x，至少有两种满足全部条件的表示。两种表示共享 x，且每种表示的正性断言覆盖所有自然数下标。",
+      "scope_and_credit": "Erdős 与 Graham 在 1980 原文提出，Erdős 在 1988 重述。TUZ Corollary 2.6 证明至少三种。固定 Lean 见证注明 Rafik 的构造。连续统下界保留独立。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "273cfdd41e50d7d68b5d21f5adf4ffcf7d189ea2d5c0a07ea04ccafb35045f01",
+  "repository": "lean4human/L4H-20261214-172650-A87C-RationalWithTwoInfiniteWeightedBinaryRepresentations",
+  "reviewer_operation": "site-review-YoQt-qo6yggbdOWs1C_GSSG0tvg9-kjiwX6kPFmf5cw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原书第 63 页最后一问已经包含全部判定条件。它要求一个有理数和两个不同的无限指数支持。严格递增枚举、可求和性、共同求和值及基数下界一起编码全部条件，因此同一命题或其否定即可回答原问。",
+  "source_digest": "ad370d0478de789a7312758253bbe8dc27c235b1b14c59dd9bef6b2686f04346",
+  "target_id": "proposition"
+}

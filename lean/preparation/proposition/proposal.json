@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A representation of a rational number $x$ is an infinite strictly increasing sequence $a_1<a_2<\\cdots$ of positive integers satisfying\n$$x=\\sum_{k=1}^{\\infty}\\frac{a_k}{2^{a_k}}.$$\nIs there a rational number $x$ with at least two distinct representations?",
+      "id": "two-distinct-summable-supports",
+      "lean_fragment": "def erdos261InfiniteRepresentation (x : ℚ) (a : ℕ → ℕ) : Prop :=\n  StrictMono a ∧ (∀ k, 1 ≤ a k) ∧\n    Summable (fun k => (a k : ℚ) / (2 : ℚ)^(a k)) ∧\n    x = ∑' k, (a k : ℚ) / (2 : ℚ)^(a k)\n\ndef wishpool_target_prop : Prop :=\n  ∃ x : ℚ, 2 ≤ Cardinal.mk {a : ℕ → ℕ // erdos261InfiniteRepresentation x a}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-90a830edda3802889e83dda2fbd07318633516ec",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the existence of a common rational limit by counting admissible sequences up to equality.",
+      "credit": "Erdős and Graham posed the question in 1980 and Erdős restated it in 1988. Tengely, Ulas and Zygadło proved a stronger finite lower bound in 2020. The fixed Lean witness follows Rafik’s explicit construction.",
+      "motivation": "A rational weighted-binary sum can have different strictly increasing infinite supports.",
+      "statement": "A representation of a rational number $x$ is an infinite strictly increasing sequence $a_1<a_2<\\cdots$ of positive integers satisfying\n$$x=\\sum_{k=1}^{\\infty}\\frac{a_k}{2^{a_k}}.$$\nIs there a rational number $x$ with at least two distinct representations?",
+      "title": "Erdős–Graham question on two infinite weighted binary representations of a rational"
+    },
+    "zh": {
+      "contribution": "冻结命题用满足条件的函数子类型的基数表达同一个有理数至少有两种表示。",
+      "credit": "Erdős 与 Graham 于 1980 年提出此问，Erdős 于 1988 年重述。Tengely、Ulas 和 Zygadło 于 2020 年证明更大的有限下界。固定 Lean 见证沿用 Rafik 的构造。",
+      "motivation": "同一个有理数可能来自多个不同的加权二进制无穷支持集。",
+      "statement": "有理数 $x$ 的一种表示是满足下式的严格递增正整数无穷序列 $a_1<a_2<\\cdots$。\n$$x=\\sum_{k=1}^{\\infty}\\frac{a_k}{2^{a_k}}.$$\n是否存在有理数 $x$，具有至少两种不同的表示？",
+      "title": "Erdős–Graham 问题：有理数的两种加权二进制无穷级数表示"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-172650-A87C-RationalWithTwoInfiniteWeightedBinaryRepresentations",
+  "review_scope": {
+    "boundary_cases": "零指数被排除，有限支撑无法有严格递增的全自然数枚举。同一支撑的重新排序不会计为另一种表示。",
+    "correspondence": {
+      "conclusion": "所列子类型的基数至少为二，恰好要求存在两组不同的正整数支持集收敛到同一有理数。",
+      "correspondence": "把自然数下标从一平移到零。实数收敛到指定有理数等价于有理数子空间中收敛到同一点。",
+      "definitions": "严格递增的正整数序列是一个无限支持集的唯一升序枚举，权重为指数除以二的对应幂。",
+      "hypotheses": "目标要求同一 x∈ℚ，每个枚举严格递增且全部指数至少为一，级数在有理数拓扑下可求和。",
+      "reviewer": "site-review-YoQt-qo6yggbdOWs1C_GSSG0tvg9-kjiwX6kPFmf5cw",
+      "scope": "覆盖原文的有限下界“两种”及其否定。连续统大小是另一个独立的目标。",
+      "source_statement": "1980 印页 63 问是否有有理数 x 使给出的无穷级数等式有两种解，1988 印页 104 重述同一句。"
+    },
+    "dependencies": "使用 Mathlib 的 StrictMono、Summable、tsum 和 Cardinal.mk。固定 Lean 见证把实数 HasSum 沿有理数嵌入反射回 ℚ。",
+    "domains": "变量 x 处于有理数域，函数域和值域为自然数，值域额外施加正性。基数统计函数子类型。",
+    "nonvacuity": "完整正整数权重和为 2。分别删除 {4} 与 {5,6} 后都得到 7/4，并且两个支持不同。",
+    "preparer": "site-publication-90a830edda3802889e83dda2fbd07318633516ec",
+    "reviewer": "site-review-YoQt-qo6yggbdOWs1C_GSSG0tvg9-kjiwX6kPFmf5cw",
+    "source_sha256": "ad370d0478de789a7312758253bbe8dc27c235b1b14c59dd9bef6b2686f04346",
+    "target_digest": "5dc599b3c08d31d6f62c9dc4cdc3ae838c8d0eb2503a308f7a1a626b704e5e30"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "1980 monograph, printed page 63, first paragraph, final question. Erdős repeats the wording in 1988, printed page 104.",
+    "path": "README.md",
+    "prior_credit": "Tengely, Ulas and Zygadło proved the stronger finite lower bound of three in 2020. Zeraoulia Rafik exhibited a simple rational witness in 2026. Linmiao Xu supplied a verified Lean proof.",
+    "revision": "90a830edda3802889e83dda2fbd07318633516ec",
+    "sha256": "ad370d0478de789a7312758253bbe8dc27c235b1b14c59dd9bef6b2686f04346"
+  },
+  "source_digest": "ad370d0478de789a7312758253bbe8dc27c235b1b14c59dd9bef6b2686f04346",
+  "sources": {
+    "README.md": {
+      "sha256": "ad370d0478de789a7312758253bbe8dc27c235b1b14c59dd9bef6b2686f04346"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef erdos261InfiniteRepresentation (x : ℚ) (a : ℕ → ℕ) : Prop :=\n  StrictMono a ∧ (∀ k, 1 ≤ a k) ∧\n    Summable (fun k => (a k : ℚ) / (2 : ℚ)^(a k)) ∧\n    x = ∑' k, (a k : ℚ) / (2 : ℚ)^(a k)\n\ndef wishpool_target_prop : Prop :=\n  ∃ x : ℚ, 2 ≤ Cardinal.mk {a : ℕ → ℕ // erdos261InfiniteRepresentation x a}\n",
+    "state": "preparing",
+    "target_digest": "5dc599b3c08d31d6f62c9dc4cdc3ae838c8d0eb2503a308f7a1a626b704e5e30"
+  },
+  "target_id": "proposition"
+}
