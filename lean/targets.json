@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5dc599b3c08d31d6f62c9dc4cdc3ae838c8d0eb2503a308f7a1a626b704e5e30",
-      "source": {
-        "revision": "90a830edda3802889e83dda2fbd07318633516ec",
-        "path": "README.md",
-        "sha256": "ad370d0478de789a7312758253bbe8dc27c235b1b14c59dd9bef6b2686f04346",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "1980 monograph, printed page 63, first paragraph, final question. Erdős repeats the wording in 1988, printed page 104.",
-        "prior_credit": "Tengely, Ulas and Zygadło proved the stronger finite lower bound of three in 2020. Zeraoulia Rafik exhibited a simple rational witness in 2026. Linmiao Xu supplied a verified Lean proof."
-      },
       "reading": {
         "en": {
           "statement": "A representation of a rational number $x$ is an infinite strictly increasing sequence $a_1<a_2<\\cdots$ of positive integers satisfying\n$$x=\\sum_{k=1}^{\\infty}\\frac{a_k}{2^{a_k}}.$$\nIs there a rational number $x$ with at least two distinct representations?",
@@ -36,7 +23,44 @@
           "title": "Erdős–Graham 问题：有理数的两种加权二进制无穷级数表示",
           "value": "目标要求两个不同的无穷项集合具有同一个有理数和。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零指数被排除，有限支撑无法有严格递增的全自然数枚举。同一支撑的重新排序不会计为另一种表示。",
+        "correspondence": {
+          "conclusion": "所列子类型的基数至少为二，恰好要求存在两组不同的正整数支持集收敛到同一有理数。",
+          "correspondence": "把自然数下标从一平移到零。实数收敛到指定有理数等价于有理数子空间中收敛到同一点。",
+          "definitions": "严格递增的正整数序列是一个无限支持集的唯一升序枚举，权重为指数除以二的对应幂。",
+          "hypotheses": "目标要求同一 x∈ℚ，每个枚举严格递增且全部指数至少为一，级数在有理数拓扑下可求和。",
+          "reviewer": "site-review-YoQt-qo6yggbdOWs1C_GSSG0tvg9-kjiwX6kPFmf5cw",
+          "scope": "覆盖原文的有限下界“两种”及其否定。连续统大小是另一个独立的目标。",
+          "source_statement": "1980 印页 63 问是否有有理数 x 使给出的无穷级数等式有两种解，1988 印页 104 重述同一句。"
+        },
+        "dependencies": "使用 Mathlib 的 StrictMono、Summable、tsum 和 Cardinal.mk。固定 Lean 见证把实数 HasSum 沿有理数嵌入反射回 ℚ。",
+        "domains": "变量 x 处于有理数域，函数域和值域为自然数，值域额外施加正性。基数统计函数子类型。",
+        "evidence": {
+          "audit_sha256": "34553ccc4657c68bcd88e2886c725c1226c046636e2af19675673fcf7f424c5e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "273cfdd41e50d7d68b5d21f5adf4ffcf7d189ea2d5c0a07ea04ccafb35045f01"
+        },
+        "nonvacuity": "完整正整数权重和为 2。分别删除 {4} 与 {5,6} 后都得到 7/4，并且两个支持不同。",
+        "preparer": "site-publication-90a830edda3802889e83dda2fbd07318633516ec",
+        "reviewer": "site-review-YoQt-qo6yggbdOWs1C_GSSG0tvg9-kjiwX6kPFmf5cw",
+        "source_sha256": "ad370d0478de789a7312758253bbe8dc27c235b1b14c59dd9bef6b2686f04346",
+        "target_digest": "5dc599b3c08d31d6f62c9dc4cdc3ae838c8d0eb2503a308f7a1a626b704e5e30"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, printed page 63, first paragraph, final question. Erdős repeats the wording in 1988, printed page 104.",
+        "path": "README.md",
+        "prior_credit": "Tengely, Ulas and Zygadło proved the stronger finite lower bound of three in 2020. Zeraoulia Rafik exhibited a simple rational witness in 2026. Linmiao Xu supplied a verified Lean proof.",
+        "revision": "90a830edda3802889e83dda2fbd07318633516ec",
+        "sha256": "ad370d0478de789a7312758253bbe8dc27c235b1b14c59dd9bef6b2686f04346"
+      },
+      "state": "ready",
+      "target_digest": "5dc599b3c08d31d6f62c9dc4cdc3ae838c8d0eb2503a308f7a1a626b704e5e30"
     }
   }
 }
