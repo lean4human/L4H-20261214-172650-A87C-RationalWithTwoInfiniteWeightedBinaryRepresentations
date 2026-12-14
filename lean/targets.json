@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-172650-A87C-RationalWithTwoInfiniteWeightedBinaryRepresentations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5dc599b3c08d31d6f62c9dc4cdc3ae838c8d0eb2503a308f7a1a626b704e5e30",
+      "source": {
+        "revision": "e4b0231a9fc8a8e07a3a1ed71d99898fff042df1",
+        "path": "README.md",
+        "sha256": "c14192f3d954f9a6c91135c4cf95e68e3ecdc3d7fb2b64d83a4421bd0627ab7a",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, printed page 63, first paragraph, final question. Erdős repeats the wording in 1988, printed page 104.",
+        "prior_credit": "Tengely, Ulas and Zygadło proved the stronger finite lower bound of three in 2020. Zeraoulia Rafik exhibited a simple rational witness in 2026. Linmiao Xu supplied a verified Lean proof."
+      },
+      "reading": {
+        "en": {
+          "statement": "A representation of a rational number $x$ is an infinite strictly increasing sequence $a_1<a_2<\\cdots$ of positive integers satisfying\n$$x=\\sum_{k=1}^{\\infty}\\frac{a_k}{2^{a_k}}.$$\nIs there a rational number $x$ with at least two distinct representations?",
+          "title": "Erdős–Graham question on two infinite weighted binary representations of a rational",
+          "value": "The target requires two distinct infinite supports with the same rational sum."
+        },
+        "zh": {
+          "statement": "有理数 $x$ 的一种表示是满足下式的严格递增正整数无穷序列 $a_1<a_2<\\cdots$。\n$$x=\\sum_{k=1}^{\\infty}\\frac{a_k}{2^{a_k}}.$$\n是否存在有理数 $x$，具有至少两种不同的表示？",
+          "title": "Erdős–Graham 问题：有理数的两种加权二进制无穷级数表示",
+          "value": "目标要求两个不同的无穷项集合具有同一个有理数和。"
+        }
+      }
+    }
+  }
 }
